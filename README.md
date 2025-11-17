@@ -1,18 +1,18 @@
 # Final Project Report
 
-* Student Name:
-* Github Username:
-* Semester:
-* Course:
+* Student Name: Hailey Hamrick
+* Github Username: whatthehail-hailey
+* Semester: Fall 2025
+* Course: CS5001
 
 
 
 ## Description 
-General overview of the project, what you did, why you did it, etc. 
-
+As a fully-employed parent and graduate student, my free-time is quite limited. One thing I enjoy doing even with this hectic schedule is cooking and baking. Whether I gather the recipes on my own, or if they are sent to me by my spouse, I possess an ever-growing repository of recipes, many of which are found in various locations. As such, I began to question whether or not it would be feasible for me to create an application in python that could take recipe URLs and export PDFs of the recipes for centralized storage. 
 
 ## Key Features
-Highlight some key features of this project that you want to show off/talk about/focus on. 
+Receives URL inputs, scrapes the recipe and displays the recipe contents within the application window
+
 
 ## Guide
 How do we run your project? What should we do to see it in action? - Note this isn't installing, this is actual use of the project.. If it is a website, you can point towards the gui, use screenshots, etc talking about features. 
