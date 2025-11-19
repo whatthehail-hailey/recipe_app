@@ -4,12 +4,11 @@ Final Project - Recipe App
 Course:   CS 5001
 Semester: Fall 2025
 Student:  Hailey Hamrick
-
 """
 
 import tkinter as tk
 from tkinter import ttk, messagebox
-from recipe_scrapers import scrape_me
+from recipe_scrapers import scrape_html
 import requests
 
 
@@ -26,7 +25,7 @@ class RecipeApp:
 
         self.setup_ui()
 
-    def setup_ui(self):  # uses tkinter/ttk to create GUI for url pasting and recipe display
+    def setup_ui(self):
         """
         Defines the display parameters of the UI for a minimal python GUI
         """
@@ -45,15 +44,11 @@ class RecipeApp:
         # ----------------------
 
         # --- 2. Output Area ---
-        # A simple Text widget to show the results.
         self.recipe_text = tk.Text(self.root, wrap="word", font=("Helvetica", 11), height=25)
         self.recipe_text.pack(fill="both", expand=True, padx=10, pady=(0, 10))
-        # ----------------------
-        
-        # Add tags for simple styling later
         self.recipe_text.tag_configure("h1", font=("Helvetica", 18, "bold"))
         self.recipe_text.tag_configure("h2", font=("Helvetica", 14, "bold"))
-        self.recipe_text.config(state="disabled")  # starts as read-only
+        self.recipe_text.config(state="disabled")
         # ----------------------
 
         # --- 3. Status Bar ---
@@ -71,9 +66,8 @@ class RecipeApp:
             return
 
         self.status_label.config(text=f"Scraping {url}...")
-        self.root.update_idletasks()  # forces UI to update status label
+        self.root.update_idletasks()
 
-        # uses a User-Agent to pretend to be a browser, avoiding 403 errors. Had to borrow this as app was facing countless 403 errors prior
         headers = {
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
         }
@@ -81,10 +75,11 @@ class RecipeApp:
         try:
             # 1. Fetches the HTML content using requests
             response = requests.get(url, headers=headers, timeout=10)
-            response.raise_for_status()  # checks for HTTP errors (like 404, 500)
+            response.raise_for_status()
 
             # 2. Passes the HTML to recipe_scrapers
-            self.scraper = scrape_me(url, html=response.text)
+            # Using scrape_html is safer when manually fetching with requests
+            self.scraper = scrape_html(html=response.text, org_url=url, wild_mode=True)
 
             # 3. Displays the data
             self.display_recipe()
@@ -94,10 +89,9 @@ class RecipeApp:
             self.status_label.config(text="Network Error.")
             messagebox.showerror("Network Error", f"Could not fetch URL: {e}")
         except Exception as e:
-            # Catches errors from scrape_me (e.g., unsupported site)
             self.status_label.config(text="Scraping Error.")
             messagebox.showerror("Scraping Error", f"Could not parse recipe: {e}")
-            self.scraper = None  # ensures scraper is cleared on failure
+            self.scraper = None
 
     def display_recipe(self):
         """
@@ -106,7 +100,6 @@ class RecipeApp:
         if not self.scraper:
             return
 
-        # Make writable to clear and insert
         self.recipe_text.config(state="normal")
         self.recipe_text.delete("1.0", "end")
 
@@ -114,12 +107,12 @@ class RecipeApp:
             # Inserts Title
             self.recipe_text.insert("end", self.scraper.title() + "\n", "h1")
             
-            # Inserts Yield/Quantity (if available)
+            # Inserts Yield/Quantity
             try:
                 yields = self.scraper.yields()
                 if yields:
                     self.recipe_text.insert("end", f"\nYield: {yields}\n")
-            except Exception: pass # Some scrapers don't have .yields()
+            except Exception: pass
 
             # Insert Ingredients
             self.recipe_text.insert("end", "\n--- INGREDIENTS ---\n", "h2")
@@ -128,15 +121,20 @@ class RecipeApp:
 
             # Inserts Instructions
             self.recipe_text.insert("end", "\n--- INSTRUCTIONS ---\n", "h2")
-            self.recipe_text.insert("end", self.scraper.instructions())
+            
+            # --- MODIFICATION START ---
+            raw_instructions = self.scraper.instructions()
+            if raw_instructions:
+                # Replace single newlines with double newlines to add spacing
+                formatted_instructions = raw_instructions.replace('\n', '\n\n')
+                self.recipe_text.insert("end", formatted_instructions)
+            # --- MODIFICATION END ---
 
         except Exception as e:
-            # Handles cases where the scraper object is missing key fields
             self.recipe_text.delete("1.0", "end")
             self.recipe_text.insert("end", f"Error displaying recipe: {e}")
             self.status_label.config(text="Error: Scraper failed to find all data.")
 
-        # Make read-only again
         self.recipe_text.config(state="disabled")
 
 
@@ -144,5 +142,4 @@ class RecipeApp:
 if __name__ == "__main__":
     root = tk.Tk()
     app = RecipeApp(root)
-    root.mainloop()    
-    
+    root.mainloop()
