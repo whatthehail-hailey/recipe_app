@@ -126,7 +126,8 @@ class RecipeApp:
                 yields = self.scraper.yields()
                 if yields:
                     self.recipe_text.insert("end", f"\nYield: {yields}\n")
-            except Exception: pass
+            except Exception: 
+                pass
             # ----------------------
 
             # Inserts Ingredients
