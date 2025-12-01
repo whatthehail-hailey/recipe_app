@@ -122,7 +122,6 @@ Here are examples of the core features in action using diverse real-world recipe
 <br>
 * The PDF contains the recipe title, yield, bolded headers for Ingredients/Instructions, and the complete text content formatted for printing.
 <br>
-
 ## Testing
 
 I utilized Python's `unittest` framework to verify that the scraping, scaling logic, and PDF generation function as intended.
