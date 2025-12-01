@@ -218,7 +218,6 @@ class RecipeAppScaled(RecipeAppWithPDF):
             return
 
         scaled_ingredients = self.get_scaled_ingredients()
-        file_name = f"{self.scraper.title()}.pdf"
 
         try:
             # Calls the imported standalone function with the SCALED ingredients
@@ -227,7 +226,7 @@ class RecipeAppScaled(RecipeAppWithPDF):
                 scaled_ingredients, 
                 self.scraper.instructions()
             )
-            tk.messagebox.showinfo("Success", f"Saved to {file_name}")
+            # REMOVED: tk.messagebox.showinfo("Success", f"Saved to {file_name}")
         except Exception as e:
             tk.messagebox.showerror("Error", f"Could not save PDF: {e}")
 
