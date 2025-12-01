@@ -7,7 +7,7 @@
 
 ## Description
 
-As a fully-employed parent and graduate student, my free-time is quite limited. One thing I enjoy doing even with this hectic schedule is cooking and baking. Whether I gather the recipes on my own, or if they are sent to me by my spouse, I possess an ever-growing repository of recipes, many of which are found in various locations. As such, I began to question whether or not it would be feasible for me to create an application in Python that could take recipe URLs, scale the ingredients for different batch sizes, and export PDFs of the recipes for centralized storage on my NAS. My application: _recipe_app_scaled.py_ is the product of this thought experiment. I hope you enjoy it.
+As a fully-employed parent and graduate student, my free time is quite limited. One thing I enjoy doing even with this hectic schedule is cooking and baking. Whether I gather the recipes on my own, or if they are sent to me by my spouse, I possess an ever-growing repository of recipes, many of which are found in various locations. As such, I began to question whether or not it would be feasible for me to create an application in Python that could take recipe URLs, scale the ingredients for different batch sizes, and export PDFs of the recipes for centralized storage on my NAS. My application: _recipe_app_scaled.py_ is the product of this thought experiment. I hope you enjoy it.
 
 ## Key Features
 
