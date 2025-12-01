@@ -3,7 +3,8 @@ from recipe_app import get_recipe_scraper  # first self-made successful import. 
 
 class TestRecipeScraper(unittest.TestCase):
     
-    # Links extracted from recipe_links.md in scratch directory. Each of these recipes is derived from a different website, highlighting the flexibility of the program
+    # Links extracted from recipe_links.md in scratch directory. Each of these recipes is derived from a different website, highlighting the flexibility of the program. 
+    # Additional recipe urls can be added for further testing.
     test_urls = [
         "https://www.spendwithpennies.com/easy-bread-pudding/",
         "https://www.seriouseats.com/peppermint-mocha-11842590",
@@ -18,7 +19,7 @@ class TestRecipeScraper(unittest.TestCase):
         Iterates through the list of URLs and verifies that the scraper
         can successfully retrieve the title, ingredients, and instructions.
         """
-        print(f"\n=== STARTING SCRAPER TESTS ON {len(self.test_urls)} RECIPES ===\n")
+        print(f"\n=== STARTING RECIPE SCRAPING TESTS ON {len(self.test_urls)} RECIPES ===\n")
 
         for url in self.test_urls:  # Iterates through list of urls in test_urls
             with self.subTest(url=url):

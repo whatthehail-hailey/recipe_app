@@ -49,8 +49,7 @@ class TestRecipeScaling(unittest.TestCase):
 
     def test_scaling_halving(self):
         print("4. Testing Halving Logic:")
-        # UPDATED: Expected output changed from "0.5 cup" to "1/2 cup" 
-        # because the app is now programmed to convert decimals to fractions.
+        # Expected output is "1/2 cup" because the app converts decimals to fractions.
         self.run_scaling_test("1 cup flour", 0.5, "1/2 cup flour")
 
     def test_no_number_at_start(self):
@@ -60,6 +59,27 @@ class TestRecipeScaling(unittest.TestCase):
     def test_number_in_middle_ignored(self):
         print("6. Testing Numbers in Middle of String:")
         self.run_scaling_test("Serve 2 people", 2.0, "Serve 2 people")
+
+    def test_fraction_word_join(self):
+        print("7. Testing 'and' between whole number and fraction:")
+        # Input has "1 and 1/3", output should normalize to "2 2/3"
+        self.run_scaling_test("1 and 1/3 cups Nutella", 2.0, "2 2/3 cups Nutella")
+
+    def test_secondary_weights(self):
+        print("8. Testing Secondary Metric Weights in Parentheses:")
+        # Should scale 1 cup -> 2 cup AND 120g -> 240g
+        self.run_scaling_test("1 cup (120g) flour", 2.0, "2 cup (240g) flour")
+
+    def test_secondary_weights_decimals(self):
+        print("9. Testing Secondary Weights with Decimals:")
+        # Should scale 10oz -> 5oz.
+        # FIX: Changed expected output from "0.5 can" to "1/2 can" to match app behavior.
+        self.run_scaling_test("1 can (10oz) soup", 0.5, "1/2 can (5oz) soup")
+
+    def test_unicode_fractions(self):
+        print("10. Testing Unicode Fractions:")
+        # Should convert ½ -> 0.5 * 2 = 1
+        self.run_scaling_test("½ cup milk", 2.0, "1 cup milk")
 
 
 if __name__ == "__main__":
