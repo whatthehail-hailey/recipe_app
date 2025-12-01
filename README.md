@@ -7,7 +7,7 @@
 
 ## Description
 
-As a fully-employed parent and graduate student, my free time is quite limited. One thing I enjoy doing even with this hectic schedule is cooking and baking. Whether I gather the recipes on my own, or if they are sent to me by my spouse, I possess an ever-growing repository of recipes, many of which are found in various locations. As such, I began to question whether or not it would be feasible for me to create an application in Python that could take recipe URLs, scale the ingredients for different batch sizes, and export PDFs of the recipes for centralized storage on my NAS. My application: _recipe_app_scaled.py_ is the product of this thought experiment. I hope you enjoy it.
+As a fully-employed parent and graduate student, my free time is quite limited. One thing I enjoy doing even with this hectic schedule is cooking and baking. Whether I gather the recipes on my own, or if they are sent to me by my spouse, I possess an ever-growing repository of recipes, many of which are found in various locations. As such, I began to question whether or not it would be feasible for me to create an application in Python that could take recipe URLs, scale the ingredients for different batch sizes, and export PDFs of the recipes for centralized storage on my NAS. My application, _recipe_app_scaled.py_, is the product of this thought experiment. I hope you enjoy it.
 
 ## Key Features
 
@@ -21,7 +21,7 @@ As a fully-employed parent and graduate student, my free time is quite limited. 
 To use the application, run the main scaled application file.
 
 1. **Launch Application:** Run `python recipe_app_scaled.py` from your terminal. 
-    *    _`python3 recipe_app_scaled.py on MacOS/Linux`_
+    * _`python3 recipe_app_scaled.py` on MacOS/Linux_
 2. **Provide Input:** Paste a recipe URL (e.g., from *AllRecipes*, *FoodNetwork*, *SallysBakingAddiction*, *etc.*) into the input field.
 3. **Scrape Recipe:** Click "Scrape Recipe". The app will fetch the data and display it in the window.
 4. **Scale Recipe (Optional):** Once scraped, a dropdown menu appears. Select "2x", "0.5x", etc., to instantly update the ingredient quantities if you would like to scale the recipe.
@@ -118,15 +118,14 @@ Here are examples of the core features in action using diverse real-world recipe
 <br>
 **Action:** Click "Save to PDF" after scraping (and optionally scaling).
 <br>
-**Result:** A file named `Easy Bread Pudding.pdf` is generated in the project directory (or whichever directory is selected by the user during pdf-generation) 
+**Result:** A file named `Easy Bread Pudding.pdf` is generated in the project directory (or whichever directory is selected by the user during PDF generation).
 <br>
 * The PDF contains the recipe title, yield, bolded headers for Ingredients/Instructions, and the complete text content formatted for printing.
 <br>
 
-
 ## Testing
 
-I utilized Python's `unittest` framework to verify the scraping, scaling logic, and PDF generation function as intended.
+I utilized Python's `unittest` framework to verify that the scraping, scaling logic, and PDF generation function as intended.
 
 * **`tests_main_app.py`**: Iterates through a list of 6 diverse URLs to ensure the scraper successfully retrieves Titles, Ingredients, and Instructions for every site.
 * **`tests_scaling.py`**: Tests specific edge cases for the math logic (e.g., Unicode fractions, secondary weights).
@@ -141,7 +140,7 @@ def test_secondary_weights(self):
     self.run_scaling_test("1 cup (120g) flour", 2.0, "2 cup (240g) flour")
 ```
 
-#### Tests _must_ be run from _src_ directory, as this is where the various _tests*. py_ files reside
+#### Tests _must_ be run from _src_ directory, as this is where the various _tests*.py_ files reside
 
 
 To run the pre-built tests (Windows):
@@ -162,7 +161,7 @@ python3 -m unittest tests_pdf_generation
 ## Missing Features / What's Next
 
 * **Social Media Integration:** The ability to parse recipe details directly from Instagram or Facebook posts, which often format ingredients differently than standard recipe websites. While this may be the most necessary feature for my use-case, it makes my brain hurt. Time to apply some good ole computational thinking to this problem!
-* **PDF Import & Rescaling:** A feature to import existing recipe PDFs created by this app, or other means and apply new scaling factors to them, acurrately reprocessing the text content.
+* **PDF Import & Rescaling:** A feature to import existing recipe PDFs created by this app, or other means and apply new scaling factors to them, accurately reprocessing the text content.
 * **Offline Cache:** Saving scraped recipes to a local database (SQL or JSON) so they can be viewed later without an internet connection.
 
 ## Final Reflection
