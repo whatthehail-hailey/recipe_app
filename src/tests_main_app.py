@@ -18,9 +18,9 @@ class TestRecipeScraper(unittest.TestCase):
         Iterates through the list of URLs and verifies that the scraper
         can successfully retrieve the title, ingredients, and instructions.
         """
-        print(f"\nStarting tests on {len(self.test_urls)} recipes...\n")
+        print(f"\n=== STARTING SCRAPER TESTS ON {len(self.test_urls)} RECIPES ===\n")
 
-        for url in self.test_urls:  # iterates through list of urls in test_urls
+        for url in self.test_urls:  # Iterates through list of urls in test_urls
             with self.subTest(url=url):
                 print(f"Testing: {url} ...", end=" ")
                 
@@ -47,6 +47,9 @@ class TestRecipeScraper(unittest.TestCase):
                 except Exception as e:  # catch-all error handler
                     print(f"FAIL ({e})")
                     self.fail(f"Failed to scrape {url}: {e}")
+                
+        print("=== RECIPE SCRAPING TESTS COMPLETE ===\n")
 
 if __name__ == "__main__":
-    unittest.main()
+    # verbosity=2 ensures the test runner prints the method names as they run
+    unittest.main(verbosity=2)

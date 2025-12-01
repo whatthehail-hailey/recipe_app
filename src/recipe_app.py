@@ -1,5 +1,5 @@
 """
-Final Project - Recipe App
+Final Project - Recipe Scraper - Base Application
 ===========================
 Course:   CS 5001
 Semester: Fall 2025
@@ -11,7 +11,7 @@ from tkinter import ttk, messagebox
 from recipe_scrapers import scrape_html
 import requests
 
-# --- Core Logic of Program - Separated into its own function for tests.py ---
+# --- Core Logic of Program - Separated into its own function for tests_*.py ---
 def get_recipe_scraper(url):
     """
     Fetches the URL and returns the scraper object.
@@ -27,7 +27,7 @@ def get_recipe_scraper(url):
     response.raise_for_status()
 
     # 2. Returns scraper object
-    return scrape_html(html=response.text, org_url=url, wild_mode=True)
+    return scrape_html(html=response.text, org_url=url, supported_only=False)  # removed wild_mode and replaced with supported_only due to deprecation
 # -------------------------------------------
 
 
