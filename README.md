@@ -84,7 +84,7 @@ def parse_and_scale(self, ingredient_str, factor):
 
 1. **Fraction Parsing:** Web recipes are inconsistent. Some use "1/2", others use "½", and some use "1 and 1/2". I had to implement a clean-up phase using dictionary mapping and Regex substitution to normalize these inputs before scaling.
 2. **Secondary Weights:** Many recipes list ingredients like `1 cup (120g) flour`. Initially, my scaler only multiplied the "1 cup". I added a secondary Regex pass to find and scale numbers inside parentheses that are followed by unit weights (g, oz, ml).
-3. **Tkinter Inheritance:** Accessing UI elements created in the parent class (like `self.recipe_text`) required careful variable naming and understanding of how `super().__init__` works.
+3. **Tkinter Inheritance:** Accessing UI elements created in the parent class (like `self.recipe_text`) required careful variable naming and a _barely-passing_ understanding of how `super().__init__` works. Also, just learning how Tkinter functioned, took several YouTube tutorials, blog posts and so much trial and error (the main reason for the gap in commit history. _I broke **everything**, more than onc, and my forehead still has marks from where it hit the desk **repeatedly**_.)
 
 ## Example Runs
 
