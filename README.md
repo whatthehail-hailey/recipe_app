@@ -56,6 +56,7 @@ The project is structured using **Class Inheritance** to keep features modular a
   <br>
   <em>recipe_app.py Interface on MacOS</em>
   <br>
+  
   <img width="1700" height="1564" alt="recipe_app_Windows" src="https://github.com/user-attachments/assets/411c537e-2690-44c7-a18b-6e3a17103ceb" />
   <br>
   <em>recipe_app.py Interface on Windows</em>
