@@ -132,9 +132,30 @@ Here are examples of the core features in action using diverse real-world recipe
 * **Title:** Nutella Cream Pie
 * **Yields:** 1 9-inch pie (serves 8-10)
 * **Ingredients:** Extracted list including "1 and 1/3 cups (375g) Nutella", "8 ounces (225g) full-fat brick style cream cheese", etc.
-* **Instructions:** Step-by-step baking instructions formatted with headers.
-***
-### 2. Ingredient Scaling (Logic Demo)
+* **Instructions:** Step-by-step baking instructions with section headers.
+<br>
+<div align="center"><img width="851" height="778" alt="recipe_scraping_MacOS" src="https://github.com/user-attachments/assets/074decbd-3c12-43d9-949f-91cce7e512d9" />
+<br>
+<em>Recipe Scraping on MacOS</em>
+<br>
+</div>
+
+### 2. PDF Generation
+**URL:** `https://www.spendwithpennies.com/easy-bread-pudding/`
+<br>
+**Action:** Click "Save to PDF" after scraping (and optionally scaling).
+<br>
+**Result:** A file named `Easy Bread Pudding.pdf` is generated in the project directory (or whichever directory is selected by the user during PDF generation).
+<br>
+* The PDF contains the recipe title, yield, bolded headers for Ingredients/Instructions, and the complete text content formatted for printing.
+<br>
+<div align="center"><img width="1030" height="824" alt="PDF_Generation_MacOS" src="https://github.com/user-attachments/assets/9720d7bb-bc73-4cf1-84dc-d19c11d0db09" />
+<br>
+<em>PDF Generation on MacOS</em>
+<br>
+</div>
+   
+### 3. Ingredient Scaling (Logic Demo)
 **URL:** `https://www.recipetineats.com/chicken-cordon-bleu-easy-fancy/`
 <br>
 **Action:** Select "3x (Triple)" from the dropdown menu.
@@ -144,15 +165,13 @@ Here are examples of the core features in action using diverse real-world recipe
 * **Original:** "2 small chicken breasts (approx 250g / 8oz each)"
 * **Scaled Output:** "6 small chicken breasts (approx 750g / 24oz each)"
 * *Note: The app correctly scaled the leading integer (2->6) AND the metric weights inside parentheses (250g->750g).*
-***
-### 3. PDF Generation
-**URL:** `https://www.spendwithpennies.com/easy-bread-pudding/`
 <br>
-**Action:** Click "Save to PDF" after scraping (and optionally scaling).
+<div align="center"><img width="850" height="779" alt="Ingredient_Scaling_MacOS" src="https://github.com/user-attachments/assets/c3ad0d73-8f39-4e45-a362-9251d1f2ae62" />
 <br>
-**Result:** A file named `Easy Bread Pudding.pdf` is generated in the project directory (or whichever directory is selected by the user during PDF generation).
+<em>Ingredient Scaling on MacOS</em>
 <br>
-* The PDF contains the recipe title, yield, bolded headers for Ingredients/Instructions, and the complete text content formatted for printing.
+</div>
+
 
 ## Testing
 

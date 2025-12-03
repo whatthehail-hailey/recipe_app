@@ -5,8 +5,9 @@
 # pip install -r requirements.txt
 # will install all the libraries listed in the requirements.txt file
 
-# Here are some example libaries that someone may include, one is included on each line
-# numpy
-# pandas
-# flask
-# requests  
+pip install recipe-scrapers requests reportlab
+
+# `tkinter`: Usually comes pre-installed with Python.
+# `recipe-scrapers`: For extracting data from websites.
+# `requests`: For HTTP requests.
+# `reportlab`: For generating PDF documents.
