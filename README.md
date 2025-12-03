@@ -55,6 +55,11 @@ The project is structured using **Class Inheritance** to keep features modular a
   <img width="853" height="780" alt="recipe_app_MacOS" src="https://github.com/user-attachments/assets/b7ce5b34-2075-4102-baac-15987d399f6b" />
   <br>
   <em>recipe_app.py Interface on MacOS</em>
+  <br>
+  <img width="1700" height="1564" alt="recipe_app_Windows" src="https://github.com/user-attachments/assets/411c537e-2690-44c7-a18b-6e3a17103ceb" />
+  <br>
+  <em>recipe_app.py Interface on Windows</em>
+  <br>
 </div>
 
 * `RecipeAppWithPDF` (Child): Inherits from Base and adds the PDF generation button and logic.<div align="center">
