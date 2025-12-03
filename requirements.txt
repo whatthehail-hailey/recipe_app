@@ -7,3 +7,8 @@
 
 
 pip install recipe-scrapers requests reportlab
+
+# `tkinter`: Usually comes pre-installed with Python.
+# `recipe-scrapers`: For extracting data from websites.
+# `requests`: For HTTP requests.
+# `reportlab`: For generating PDF documents.
