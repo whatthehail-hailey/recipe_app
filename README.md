@@ -140,7 +140,22 @@ Here are examples of the core features in action using diverse real-world recipe
 <br>
 </div>
 
-### 2. Ingredient Scaling (Logic Demo)
+### 2. PDF Generation
+**URL:** `https://www.spendwithpennies.com/easy-bread-pudding/`
+<br>
+**Action:** Click "Save to PDF" after scraping (and optionally scaling).
+<br>
+**Result:** A file named `Easy Bread Pudding.pdf` is generated in the project directory (or whichever directory is selected by the user during PDF generation).
+<br>
+* The PDF contains the recipe title, yield, bolded headers for Ingredients/Instructions, and the complete text content formatted for printing.
+<br>
+<div align="center"><img width="1030" height="824" alt="PDF_Generation_MacOS" src="https://github.com/user-attachments/assets/9720d7bb-bc73-4cf1-84dc-d19c11d0db09" />
+<br>
+<em>PDF Generation on MacOS</em>
+<br>
+</div>
+   
+### 3. Ingredient Scaling (Logic Demo)
 **URL:** `https://www.recipetineats.com/chicken-cordon-bleu-easy-fancy/`
 <br>
 **Action:** Select "3x (Triple)" from the dropdown menu.
@@ -150,16 +165,9 @@ Here are examples of the core features in action using diverse real-world recipe
 * **Original:** "2 small chicken breasts (approx 250g / 8oz each)"
 * **Scaled Output:** "6 small chicken breasts (approx 750g / 24oz each)"
 * *Note: The app correctly scaled the leading integer (2->6) AND the metric weights inside parentheses (250g->750g).*
-***
-### 3. PDF Generation
-**URL:** `https://www.spendwithpennies.com/easy-bread-pudding/`
 <br>
-**Action:** Click "Save to PDF" after scraping (and optionally scaling).
-<br>
-**Result:** A file named `Easy Bread Pudding.pdf` is generated in the project directory (or whichever directory is selected by the user during PDF generation).
-<br>
-* The PDF contains the recipe title, yield, bolded headers for Ingredients/Instructions, and the complete text content formatted for printing.
 
+</div>
 ## Testing
 
 I utilized Python's `unittest` framework to verify that the scraping, scaling logic, and PDF generation function as intended.
