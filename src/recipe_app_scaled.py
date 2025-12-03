@@ -70,68 +70,91 @@ class RecipeAppScaled(RecipeAppWithPDF):
         Now ALWAYS runs cleanup to ensure PDF compatibility (ASCII fractions).
         """
         
-        # 1. CLEANUP: Handles Unicode fractions common in web recipes (e.g., "½ cup")
-        # Matches Unicode fractions and converts them to ASCII "1/2"
+        # --- 1. CLEANUP ---
+        # Handle Unicode fractions (e.g., "½ cup" -> "1/2 cup")
         replacements = {
             "½": " 1/2", "⅓": " 1/3", "⅔": " 2/3", "¼": " 1/4", "¾": " 3/4",
             "⅕": " 1/5", "⅖": " 2/5", "⅗": " 3/5", "⅘": " 4/5",
             "⅙": " 1/6", "⅚": " 5/6", "⅛": " 1/8", "⅜": " 3/8", "⅝": " 5/8", "⅞": " 7/8"
         }
-        
-        # Replaces unicode characters with ASCII equivalents
         for uni, sub in replacements.items():
             if uni in ingredient_str:
                 ingredient_str = ingredient_str.replace(uni, sub)
 
-        # 2. CLEANUP: Handle "1 and 1/2" pattern (common in some recipe sites)
+        # Handle "1 and 1/2" pattern -> "1 1/2"
         ingredient_str = re.sub(r'(\d+)\s+and\s+(\d+/\d+)', r'\1 \2', ingredient_str)
 
-        # Cleans up extra spaces
+        # Cleanup extra spaces
         ingredient_str = " ".join(ingredient_str.split())
 
-        # 3. PARSING: Identifies the quantity at the start of the string.
-        pattern = r"^(\d+\s+\d+/\d+|\d+/\d+|\d*\.?\d+)\s+(.*)"
-        match = re.match(pattern, ingredient_str)
-   
-        if match:
-            qty_str, rest = match.groups()
+        # --- HELPER: MATH LOGIC ---
+        def scale_value_str(val_str):
+            """Takes a string like '1 1/2', scales it, returns nice string."""
             try:
-                parts = qty_str.split()
+                parts = val_str.split()
                 val = sum(float(Fraction(p)) for p in parts)
-                
-                # Performs the math
                 new_qty = val * factor
-
-                # --- FORMATTING LOGIC (MAIN QUANTITY) ---
-                f = Fraction(new_qty).limit_denominator(16)
                 
+                f = Fraction(new_qty).limit_denominator(16)
                 if f.denominator == 1:
-                    new_qty_str = str(f.numerator)
+                    return str(f.numerator)
                 else:
                     whole = f.numerator // f.denominator
                     remainder = f.numerator % f.denominator
                     if whole > 0:
-                        new_qty_str = f"{whole} {remainder}/{f.denominator}"
+                        return f"{whole} {remainder}/{f.denominator}"
                     else:
-                        new_qty_str = f"{remainder}/{f.denominator}"
-                
-                # --- SCALE SECONDARY QUANTITIES (e.g. "(375g)") ---
-                def scale_match(m):
-                    try:
-                        num = float(m.group(1))
-                        unit = m.group(3) 
-                        new_num = num * factor
-                        return f"{int(new_num) if new_num.is_integer() else new_num:g}{unit}"
-                    except ValueError:
-                        return m.group(0)
+                        return f"{remainder}/{f.denominator}"
+            except:
+                return val_str
 
-                rest = re.sub(r'(\d+(\.\d+)?)\s*(g|kg|oz|lbs?|ml|l)\b', scale_match, rest, flags=re.IGNORECASE)
-                
-                return f"{new_qty_str} {rest}"
-            except ValueError:
-                return ingredient_str
-        
-        # Fallback: If no number found at start, return the CLEANED string (ASCII friendly)
+        # --- HELPER: SECONDARY WEIGHTS ---
+        def scale_secondary(rest_str):
+            """Scales things like (375g) inside the description."""
+            def repl(m):
+                try:
+                    num = float(m.group(1))
+                    unit = m.group(3)
+                    new_num = num * factor
+                    return f"{int(new_num) if new_num.is_integer() else new_num:g}{unit}"
+                except: return m.group(0)
+            return re.sub(r'(\d+(\.\d+)?)\s*(g|kg|oz|lbs?|ml|l)\b', repl, rest_str, flags=re.IGNORECASE)
+
+        # Define the regex pattern for a single number (integers, fractions, mixed)
+        # Matches: "1 1/2", "1/2", "1", "1.5"
+        num_pat = r"(\d+\s+\d+/\d+|\d+/\d+|\d*\.?\d+)"
+
+        # --- 2. CHECK FOR RANGES FIRST (e.g. "12-18" or "10 to 12") ---
+        # Pattern: ^Number + (hyphen OR 'to') + Number + Rest
+        # Uses (?: ... ) for non-capturing groups around the separators
+        range_pattern = f"^{num_pat}\\s*(?:[-–—]|to)\\s*{num_pat}\\s+(.*)"
+        range_match = re.match(range_pattern, ingredient_str, re.IGNORECASE)
+
+        if range_match:
+            qty1, qty2, rest = range_match.groups()
+            
+            # Scale both numbers
+            new_qty1 = scale_value_str(qty1)
+            new_qty2 = scale_value_str(qty2)
+            
+            # Scale weights in the rest
+            new_rest = scale_secondary(rest)
+            
+            return f"{new_qty1} - {new_qty2} {new_rest}"
+
+        # --- 3. CHECK FOR SINGLE QUANTITY ---
+        single_pattern = f"^{num_pat}\\s+(.*)"
+        single_match = re.match(single_pattern, ingredient_str)
+
+        if single_match:
+            qty, rest = single_match.groups()
+            
+            new_qty = scale_value_str(qty)
+            new_rest = scale_secondary(rest)
+            
+            return f"{new_qty} {new_rest}"
+
+        # Fallback: Just return the cleaned string
         return ingredient_str
 
     def get_scaled_ingredients(self):
