@@ -16,17 +16,6 @@ As a fully-employed parent and graduate student, my free time is quite limited. 
 * **PDF Export:** Generates professional-looking PDF files of the original or scaled recipes for offline storage.
 * **GUI Interface:** Provides a user-friendly graphical interface built with Tkinter.
 
-## Guide
-
-To use the application, run the main scaled application file.
-
-1. **Launch Application:** Run `python recipe_app_scaled.py` from your terminal. 
-    * _`python3 recipe_app_scaled.py` on MacOS/Linux_
-2. **Provide Input:** Paste a recipe URL (e.g., from *AllRecipes*, *FoodNetwork*, *SallysBakingAddiction*, *etc.*) into the input field.
-3. **Scrape Recipe:** Click "Scrape Recipe". The app will fetch the data and display it in the window.
-4. **Scale Recipe (Optional):** Once scraped, a dropdown menu appears. Select "2x", "0.5x", etc., to instantly update the ingredient quantities if you would like to scale the recipe.
-5. **Save as PDF:** Click "Save to PDF" to generate a file named after the recipe title.
-
 ## Installation Instructions
 
 To run this project locally, ensure you have Python 3 installed. You will need to install the following dependencies:
@@ -45,6 +34,17 @@ To start the application:
 ```bash
 python recipe_app_scaled.py
 ```
+## Guide
+
+To use the application, run the main scaled application file.
+
+1. **Launch Application:** Run `python recipe_app_scaled.py` from your terminal. 
+    * _`python3 recipe_app_scaled.py` on MacOS/Linux_
+2. **Provide Input:** Paste a recipe URL (e.g., from *AllRecipes*, *FoodNetwork*, *SallysBakingAddiction*, *etc.*) into the input field.
+3. **Scrape Recipe:** Click "Scrape Recipe". The app will fetch the data and display it in the window.
+4. **Scale Recipe (Optional):** Once scraped, a dropdown menu appears. Select "2x", "0.5x", etc., to instantly update the ingredient quantities if you would like to scale the recipe.
+5. **Save as PDF:** Click "Save to PDF" to generate a file named after the recipe title.
+
 
 ## Code Review
 
