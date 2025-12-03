@@ -166,8 +166,13 @@ Here are examples of the core features in action using diverse real-world recipe
 * **Scaled Output:** "6 small chicken breasts (approx 750g / 24oz each)"
 * *Note: The app correctly scaled the leading integer (2->6) AND the metric weights inside parentheses (250g->750g).*
 <br>
-
+<div align="center"><img width="850" height="779" alt="Ingredient_Scaling_MacOS" src="https://github.com/user-attachments/assets/e42a541e-0fea-4126-849c-84032a2cd6f3" />
+<br>
+<em>Ingredient Scaling on MacOS</em>
+<br>
 </div>
+
+
 ## Testing
 
 I utilized Python's `unittest` framework to verify that the scraping, scaling logic, and PDF generation function as intended.
