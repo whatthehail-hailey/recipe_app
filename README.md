@@ -51,6 +51,8 @@ python recipe_app_scaled.py
 The project is structured using **Class Inheritance** to keep features modular and organized.
 
 * `RecipeApp` (Base Application): Handles the GUI setup and basic scraping logic.
+  <img width="853" height="780" alt="recipe_app_MacOS" src="https://github.com/user-attachments/assets/b7ce5b34-2075-4102-baac-15987d399f6b" />
+
 * `RecipeAppWithPDF` (Child): Inherits from Base and adds the PDF generation button and logic.
 * `RecipeAppScaled` (Grandchild): Inherits from PDF app, injects the scaling dropdown, and overrides the display logic.
 
