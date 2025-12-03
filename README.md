@@ -68,12 +68,22 @@ The project is structured using **Class Inheritance** to keep features modular a
   <img width="855" height="780" alt="recipe_app_pdf_MacOS" src="https://github.com/user-attachments/assets/8bb819ad-9a9b-4804-8257-44be043177a3" />
   <br>
   <em>recipe_app_pdf.py Interface on MacOS</em>
+  <br>
+  <img width="1702" height="1560" alt="recipe_app_pdf_Windows" src="https://github.com/user-attachments/assets/d2abb87b-c312-4097-a0d7-f1ccbd6ba2a7" />
+  <br>
+  <em>recipe_app_pdf.py Interface on Windows</em>
+  <br>
 </div>
 
 * `RecipeAppScaled` (Grandchild): Inherits from PDF app, injects the scaling dropdown, and overrides the display logic.<div align="center">
   <img width="852" height="779" alt="recipe_app_scaled_MacOS" src="https://github.com/user-attachments/assets/2305e4d9-8f87-4fa1-9c04-0abc4ddd47e7" />
   <br>
   <em>recipe_app_scaled.py Interface on MacOS</em>
+  <br>
+  <img width="1698" height="1562" alt="recipe_app_scaled_Windows" src="https://github.com/user-attachments/assets/5b767946-fd15-4d77-9d6f-ac881c423c42" />
+  <br>
+  <em>recipe_app_scaled.py Interface on Windows</em>
+  <br>
 </div>
 
 ## Key Logic: Regex & Scaling
