@@ -122,7 +122,7 @@ def parse_and_scale(self, ingredient_str, factor):
 
 Here are examples of the core features in action using diverse real-world recipes:
 
-### 1. Recipe Scraping
+### 1. Recipe Scraping<div align="center">
 **URL:** `https://sallysbakingaddiction.com/nutella-cream-pie/`
 <br>
 **Action:** Input URL and click "Scrape Recipe".
@@ -132,8 +132,14 @@ Here are examples of the core features in action using diverse real-world recipe
 * **Title:** Nutella Cream Pie
 * **Yields:** 1 9-inch pie (serves 8-10)
 * **Ingredients:** Extracted list including "1 and 1/3 cups (375g) Nutella", "8 ounces (225g) full-fat brick style cream cheese", etc.
-* **Instructions:** Step-by-step baking instructions formatted with headers.
-***
+* **Instructions:** Step-by-step baking instructions with section headers.
+<br>
+![Uploading recipe_scraping_MacOS.png…]()
+<br>
+<em>Recipe Scraping on MacOS</em>
+<br>
+</div>
+
 ### 2. Ingredient Scaling (Logic Demo)
 **URL:** `https://www.recipetineats.com/chicken-cordon-bleu-easy-fancy/`
 <br>
