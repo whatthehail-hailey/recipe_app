@@ -56,13 +56,15 @@ The project is structured using **Class Inheritance** to keep features modular a
   <br>
   <em>recipe_app.py Interface on MacOS</em>
 </div>
-* `RecipeAppWithPDF` (Child): Inherits from Base and adds the PDF generation button and logic.
+
+* `RecipeAppWithPDF` (Child): Inherits from Base and adds the PDF generation button and logic.<div align="center">
   <br>
   <img width="855" height="780" alt="recipe_app_pdf_MacOS" src="https://github.com/user-attachments/assets/8bb819ad-9a9b-4804-8257-44be043177a3" />
   <br>
   <em>recipe_app_pdf.py Interface on MacOS</em>
 </div>
-* `RecipeAppScaled` (Grandchild): Inherits from PDF app, injects the scaling dropdown, and overrides the display logic.
+
+* `RecipeAppScaled` (Grandchild): Inherits from PDF app, injects the scaling dropdown, and overrides the display logic.<div align="center">
   <img width="852" height="779" alt="recipe_app_scaled_MacOS" src="https://github.com/user-attachments/assets/2305e4d9-8f87-4fa1-9c04-0abc4ddd47e7" />
   <br>
   <em>recipe_app_scaled.py Interface on MacOS</em>
