@@ -134,7 +134,7 @@ Here are examples of the core features in action using diverse real-world recipe
 * **Ingredients:** Extracted list including "1 and 1/3 cups (375g) Nutella", "8 ounces (225g) full-fat brick style cream cheese", etc.
 * **Instructions:** Step-by-step baking instructions with section headers.
 <br>
-![Uploading recipe_scraping_MacOS.png…]()
+<img width="851" height="778" alt="recipe_scraping_MacOS" src="https://github.com/user-attachments/assets/074decbd-3c12-43d9-949f-91cce7e512d9" />
 <br>
 <em>Recipe Scraping on MacOS</em>
 <br>
