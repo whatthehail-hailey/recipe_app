@@ -1,3 +1,11 @@
+"""
+Final Project - Recipe Scraper Application - With PDF Generation
+===========================
+Course:   CS 5001
+Semester: Fall 2025
+Student:  Hailey Hamrick
+"""
+
 import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
 from reportlab.lib.pagesizes import letter
@@ -44,8 +52,25 @@ def create_pdf(title, ingredients_list, instructions_text):
 
         # 2. Ingredients
         story.append(Paragraph("<b>Ingredients</b>", styles['Heading2']))
+
+        # Map of Unicode fractions to ASCII - Was present in recipe_app_scaled, but was missed in recipe_app_pdf - Now fixed!
+        replacements = {
+            "½": " 1/2", "⅓": " 1/3", "⅔": " 2/3", "¼": " 1/4", "¾": " 3/4",
+            "⅕": " 1/5", "⅖": " 2/5", "⅗": " 3/5", "⅘": " 4/5",
+            "⅙": " 1/6", "⅚": " 5/6", "⅛": " 1/8", "⅜": " 3/8", "⅝": " 5/8", "⅞": " 7/8"
+        }
+
         for ingredient in ingredients_list:
+            # Check for unicode characters and replace them
+            for uni, sub in replacements.items():
+                if uni in ingredient:
+                    ingredient = ingredient.replace(uni, sub)
+            
+            # Clean up potential extra spaces caused by the replacement
+            ingredient = " ".join(ingredient.split())
+
             story.append(Paragraph(f"• {ingredient}", styles['Normal']))
+
         story.append(Spacer(1, 12))
 
         # 3. Instructions
