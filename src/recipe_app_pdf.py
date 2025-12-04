@@ -12,6 +12,9 @@ from reportlab.lib.pagesizes import letter
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
 from reportlab.lib.styles import getSampleStyleSheet
 
+# Imports the normalization logic from utils helper file to ensure PDF compatibility
+from utils import normalize_fraction_text
+
 from recipe_app import RecipeApp 
 
 class RecipeAppWithPDF(RecipeApp):
@@ -28,10 +31,10 @@ class RecipeAppWithPDF(RecipeApp):
             messagebox.showwarning("No Data", "Please scrape a recipe first.")
             return
         
-        # CHANGED: Call the new parent method 'get_cleaned_ingredients'
+        # Calls the parent method 'get_cleaned_ingredients' which now uses utils.py
         create_pdf(self.scraper.title(), self.get_cleaned_ingredients(), self.scraper.instructions())
 
-# --- NOW A STANDALONE FUNCTION (This allows recipe_app_scaled to use the logic) ---
+# --- NOW A STANDALONE FUNCTION ---
 def create_pdf(title, ingredients_list, instructions_text):
     file_path = filedialog.asksaveasfilename(
         defaultextension=".pdf",
@@ -53,10 +56,11 @@ def create_pdf(title, ingredients_list, instructions_text):
         # 2. Ingredients
         story.append(Paragraph("<b>Ingredients</b>", styles['Heading2']))
 
-        # MODIFICATION: The cleaning loop and dictionary have been removed as cleaned_ingredients is now present in recipe_app.py
-        # This function now assumes 'ingredients_list' is passed in already cleaned.
         for ingredient in ingredients_list:
-            story.append(Paragraph(f"• {ingredient}", styles['Normal']))
+            # This guarantees that if create_pdf is called from anywhere else,
+            # it still handles Unicode fractions (½) correctly by converting to ASCII (1/2).
+            clean_ing = normalize_fraction_text(ingredient)
+            story.append(Paragraph(f"• {clean_ing}", styles['Normal']))
 
         story.append(Spacer(1, 12))
 

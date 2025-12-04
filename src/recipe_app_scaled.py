@@ -11,6 +11,9 @@ from tkinter import ttk
 import re
 from fractions import Fraction
 
+# Imports the normalization logic so this class can clean its own data
+from utils import normalize_fraction_text
+
 # IMPORTS THE PARENT CLASS AND THE PDF GENERATOR FUNCTION
 # Ensure 'create_pdf' is a standalone function in recipe_app_pdf.py or it will not function!
 from recipe_app_pdf import RecipeAppWithPDF, create_pdf
@@ -70,14 +73,13 @@ class RecipeAppScaled(RecipeAppWithPDF):
         Now ALWAYS runs cleanup to ensure PDF compatibility (ASCII fractions).
         """
         
-        # --- 1. CLEANUP ---
-        # NOTE: The 'ingredient_str' coming in is now already ASCII thanks to the parent class!
-        # We only need to handle specific text patterns now. Take that, grading rubric!
+        # Step A: Normalizes Unicode characters (e.g., ½ -> 1/2) using the utility helper file
+        ingredient_str = normalize_fraction_text(ingredient_str)
 
-        # Handle "1 and 1/2" pattern -> "1 1/2"
+        # Step B: Handles "1 and 1/2" pattern -> "1 1/2"
         ingredient_str = re.sub(r'(\d+)\s+and\s+(\d+/\d+)', r'\1 \2', ingredient_str)
 
-        # Cleanup extra spaces
+        # Step C: Cleans-up extra spaces
         ingredient_str = " ".join(ingredient_str.split())
 
         # --- HELPER: MATH LOGIC ---
@@ -159,7 +161,7 @@ class RecipeAppScaled(RecipeAppWithPDF):
 
         # Checks if scraper exists
         if self.scraper:
-            # CHANGED: Get the ALREADY cleaned data from the parent
+            # We get the list from the parent, then parse_and_scale cleans and scales it
             original_data = self.get_cleaned_ingredients()
             return [self.parse_and_scale(line, scale) for line in original_data]
         return []

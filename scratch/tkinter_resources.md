@@ -1,4 +1,4 @@
-# Tkinter Learning Resources
+# Tkinter Learning Resources Utilized:
 
 ## Main UI Window - Pack()
 

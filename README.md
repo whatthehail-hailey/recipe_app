@@ -11,7 +11,7 @@ As a fully-employed parent and graduate student, my free time is quite limited. 
 
 ## Key Features
 
-* **Recipe Scraping:** Extracts title, ingredients, yields, and instructions from almost any online recipe URL using the `recipe-scrapers` library.
+* **Recipe Scraping:** Extracts title, ingredients, yields, and instructions from _almost any_ online recipe URL using the `recipe-scrapers` library.
 * **Ingredient Scaling:** Allows users to scale recipes (0.5x, 2x, 3x) automatically. This feature handles complex fraction math (e.g., "1 1/2 cups"), Unicode characters (e.g., "½"), and metric weight conversions in parentheses.
 * **PDF Export:** Generates professional-looking PDF files of the original or scaled recipes for offline storage.
 * **GUI Interface:** Provides a user-friendly graphical interface built with Tkinter.
@@ -211,7 +211,7 @@ python3 -m unittest tests_pdf_generation
 ## Missing Features / What's Next
 
 * **Social Media Integration:** The ability to parse recipe details directly from Instagram or Facebook posts, which often format ingredients differently than standard recipe websites. While this may be the most necessary feature for my use-case, it makes my brain hurt. Time to apply some good ole computational thinking to this problem!
-* **PDF Import & Rescaling:** A feature to import existing recipe PDFs created by this app, or other means and apply new scaling factors to them, accurately reprocessing the text content.
+* **PDF Import & Rescaling:** A feature to import existing recipe PDFs created by this app, or other sources and apply new scaling factors to them, accurately reprocessing the text content.
 * **Offline Cache:** Saving scraped recipes to a local database (SQL or JSON) so they can be viewed later without an internet connection.
 
 ## Final Reflection

@@ -11,6 +11,9 @@ from tkinter import ttk, messagebox
 from recipe_scrapers import scrape_html
 import requests
 
+# Imports the normalization logic to avoid duplicate code
+from utils import normalize_fraction_text
+
 # --- Core Logic of Program - Separated into its own function for tests_*.py ---
 def get_recipe_scraper(url):
     """
@@ -117,19 +120,14 @@ class RecipeApp:
         raw_ingredients = self.scraper.ingredients()
         cleaned_ingredients = []
 
-        # Map of Unicode fractions to ASCII
-        replacements = {
-            "½": " 1/2", "⅓": " 1/3", "⅔": " 2/3", "¼": " 1/4", "¾": " 3/4",
-            "⅕": " 1/5", "⅖": " 2/5", "⅗": " 3/5", "⅘": " 4/5",
-            "⅙": " 1/6", "⅚": " 5/6", "⅛": " 1/8", "⅜": " 3/8", "⅝": " 5/8", "⅞": " 7/8"
-        }
-
+        # REFACTORED: Now uses the shared utils function instead of hardcoded dictionary like before
         for line in raw_ingredients:
-            for uni, sub in replacements.items():
-                if uni in line:
-                    line = line.replace(uni, sub)
-            # Clean extra spaces
+            # Step 1: Normalize unicode to ascii
+            line = normalize_fraction_text(line)
+            
+            # Step 2: Clean extra spaces
             line = " ".join(line.split())
+            
             cleaned_ingredients.append(line)
 
         return cleaned_ingredients
