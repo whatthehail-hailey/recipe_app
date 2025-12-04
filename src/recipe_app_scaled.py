@@ -112,7 +112,8 @@ class RecipeAppScaled(RecipeAppWithPDF):
                     unit = m.group(3)
                     new_num = num * factor
                     return f"{int(new_num) if new_num.is_integer() else new_num:g}{unit}"
-                except: return m.group(0)
+                except: 
+                    return m.group(0)
             return re.sub(r'(\d+(\.\d+)?)\s*(g|kg|oz|lbs?|ml|l)\b', repl, rest_str, flags=re.IGNORECASE)
 
         # Define the regex pattern for a single number (integers, fractions, mixed)
