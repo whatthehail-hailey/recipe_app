@@ -105,10 +105,10 @@ class RecipeApp:
             messagebox.showerror("Scraping Error", f"Could not parse recipe: {e}")
             self.scraper = None
 
-    
+
     def get_cleaned_ingredients(self):
         """
-        Helper method to fetch ingredients and convert Unicode fractions 
+        Helper method to fetch ingredients and convert Unicode fractions
         (½) to ASCII (1/2) for safe PDF generation and scaling.
         """
         if not self.scraper:
