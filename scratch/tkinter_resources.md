@@ -2,40 +2,39 @@
 
 ## Main UI Window - Pack()
 
-https://ccia.ugr.es/mgsilvente/tkinterbook/pack.htm
+[The Tkinter Pack Geometry Manager](https://ccia.ugr.es/mgsilvente/tkinterbook/pack.htm)
 
-https://www.pythontutorial.net/tkinter/tkinter-pack/
+[Tkinter Pack - Python Tutorial](https://www.pythontutorial.net/tkinter/tkinter-pack/)
 
-https://www.geeksforgeeks.org/python/python-pack-method-in-tkinter/
+[Python Pack Method in Tkinter](https://www.geeksforgeeks.org/python/python-pack-method-in-tkinter/)
 
 
 ## OOP & Inheritance:
 
-https://www.pythontutorial.net/tkinter/tkinter-object-oriented-frame/
+[Tkinter Object-Oriented Frame](https://www.pythontutorial.net/tkinter/tkinter-object-oriented-frame/)
 
-https://stackoverflow.com/questions/56610914/tkinter-gui-with-or-without-object-inheritance
+[Stack Overflow: Tkinter GUI with or without object inheritance](https://stackoverflow.com/questions/56610914/tkinter-gui-with-or-without-object-inheritance)
 
 ## Widget:
 
-https://docs.python.org/3/library/tkinter.ttk.html
+[Python Docs: tkinter.ttk — Tk themed widgets](https://docs.python.org/3/library/tkinter.ttk.html)
 
 
 ## Drop-Down Menu:
 
-https://www.pythontutorial.net/tkinter/tkinter-combobox/
+[Tkinter Combobox](https://www.pythontutorial.net/tkinter/tkinter-combobox/)
 
-https://www.google.com/search?q=https://www.geeksforgseks.org/python/combobox-widget-in-tkinter-python/
+[GeeksforGeeks: Combobox Widget (Google Search)](https://www.google.com/search?q=https://www.geeksforgseks.org/python/combobox-widget-in-tkinter-python/)
 
 
 ## Managing Text:
 
-https://tkdocs.com/tutorial/text.html
+[TkDocs: Text Widget Tutorial](https://tkdocs.com/tutorial/text.html)
 
-https://www.geeksforgeeks.org/python/python-tkinter-text-widget/
+[GeeksforGeeks: Python Tkinter Text Widget](https://www.geeksforgeeks.org/python/python-tkinter-text-widget/)
 
-https://tk-tutorial.readthedocs.io/en/latest/text/text.html
+[Tk Tutorial: Text Widget](https://tk-tutorial.readthedocs.io/en/latest/text/text.html)
 
 
 ## Frame:
-https://www.youtube.com/watch?v=HTyN25rnla0
-
+[YouTube: How to Inherit from a Python tkinter Frame](https://www.youtube.com/watch?v=HTyN25rnla0)
