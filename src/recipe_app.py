@@ -161,7 +161,7 @@ class RecipeApp:
 
             # Inserts Ingredients
             self.recipe_text.insert("end", "\n--- INGREDIENTS ---\n", "h2")
-            for ingredient in self.scraper.ingredients():
+            for ingredient in self.get_cleaned_ingredients():
                 self.recipe_text.insert("end", f"• {ingredient}\n")
             # ----------------------
 
