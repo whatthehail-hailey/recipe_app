@@ -105,6 +105,35 @@ class RecipeApp:
             messagebox.showerror("Scraping Error", f"Could not parse recipe: {e}")
             self.scraper = None
 
+    
+    def get_cleaned_ingredients(self):
+        """
+        Helper method to fetch ingredients and convert Unicode fractions 
+        (½) to ASCII (1/2) for safe PDF generation and scaling.
+        """
+        if not self.scraper:
+            return []
+
+        raw_ingredients = self.scraper.ingredients()
+        cleaned_ingredients = []
+
+        # Map of Unicode fractions to ASCII
+        replacements = {
+            "½": " 1/2", "⅓": " 1/3", "⅔": " 2/3", "¼": " 1/4", "¾": " 3/4",
+            "⅕": " 1/5", "⅖": " 2/5", "⅗": " 3/5", "⅘": " 4/5",
+            "⅙": " 1/6", "⅚": " 5/6", "⅛": " 1/8", "⅜": " 3/8", "⅝": " 5/8", "⅞": " 7/8"
+        }
+
+        for line in raw_ingredients:
+            for uni, sub in replacements.items():
+                if uni in line:
+                    line = line.replace(uni, sub)
+            # Clean extra spaces
+            line = " ".join(line.split())
+            cleaned_ingredients.append(line)
+
+        return cleaned_ingredients
+
 
     def display_recipe(self):
         """
