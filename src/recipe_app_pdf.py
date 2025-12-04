@@ -28,8 +28,8 @@ class RecipeAppWithPDF(RecipeApp):
             messagebox.showwarning("No Data", "Please scrape a recipe first.")
             return
         
-        # Calls the standalone function below
-        create_pdf(self.scraper.title(), self.scraper.ingredients(), self.scraper.instructions())
+        # CHANGED: Call the new parent method 'get_cleaned_ingredients'
+        create_pdf(self.scraper.title(), self.get_cleaned_ingredients(), self.scraper.instructions())
 
 # --- NOW A STANDALONE FUNCTION (This allows recipe_app_scaled to use the logic) ---
 def create_pdf(title, ingredients_list, instructions_text):
@@ -53,22 +53,9 @@ def create_pdf(title, ingredients_list, instructions_text):
         # 2. Ingredients
         story.append(Paragraph("<b>Ingredients</b>", styles['Heading2']))
 
-        # Map of Unicode fractions to ASCII - Was present in recipe_app_scaled, but was missed in recipe_app_pdf - Now fixed!
-        replacements = {
-            "½": " 1/2", "⅓": " 1/3", "⅔": " 2/3", "¼": " 1/4", "¾": " 3/4",
-            "⅕": " 1/5", "⅖": " 2/5", "⅗": " 3/5", "⅘": " 4/5",
-            "⅙": " 1/6", "⅚": " 5/6", "⅛": " 1/8", "⅜": " 3/8", "⅝": " 5/8", "⅞": " 7/8"
-        }
-
+        # MODIFICATION: The cleaning loop and dictionary have been removed as cleaned_ingredients is now present in recipe_app.py
+        # This function now assumes 'ingredients_list' is passed in already cleaned.
         for ingredient in ingredients_list:
-            # Check for unicode characters and replace them
-            for uni, sub in replacements.items():
-                if uni in ingredient:
-                    ingredient = ingredient.replace(uni, sub)
-            
-            # Clean up potential extra spaces caused by the replacement
-            ingredient = " ".join(ingredient.split())
-
             story.append(Paragraph(f"• {ingredient}", styles['Normal']))
 
         story.append(Spacer(1, 12))
@@ -86,6 +73,7 @@ def create_pdf(title, ingredients_list, instructions_text):
 
     except Exception as e:
         messagebox.showerror("Error", f"Failed to save PDF: {e}")
+
 
 if __name__ == "__main__":
     root = tk.Tk()
