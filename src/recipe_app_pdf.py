@@ -31,11 +31,23 @@ class RecipeAppWithPDF(RecipeApp):
             messagebox.showwarning("No Data", "Please scrape a recipe first.")
             return
         
-        # Calls the parent method 'get_cleaned_ingredients' which now uses utils.py
-        create_pdf(self.scraper.title(), self.get_cleaned_ingredients(), self.scraper.instructions())
+        # Check for yields in the scraper
+        yield_data = self.scraper.yields() if self.scraper.yields() else None
+
+        # Calls the updated create_pdf function with the yield data
+        create_pdf(
+            self.scraper.title(), 
+            self.get_cleaned_ingredients(), 
+            self.scraper.instructions(),
+            yield_text=yield_data
+        )
 
 # --- NOW A STANDALONE FUNCTION ---
-def create_pdf(title, ingredients_list, instructions_text):
+def create_pdf(title, ingredients_list, instructions_text, yield_text=None):
+    """
+    Generates the PDF. 
+    Updated to accept an optional 'yield_text' argument to display above ingredients.
+    """
     file_path = filedialog.asksaveasfilename(
         defaultextension=".pdf",
         filetypes=[("PDF files", "*.pdf")]
@@ -53,7 +65,13 @@ def create_pdf(title, ingredients_list, instructions_text):
         story.append(Paragraph(title, styles['Title']))
         story.append(Spacer(1, 12))
 
-        # 2. Ingredients
+        # 2. Yield (Optional - Added above Ingredients)
+        if yield_text:
+            # Displays as "Yield: 4 Servings" in bold/normal text
+            story.append(Paragraph(f"<b>Yield:</b> {yield_text}", styles['Heading3']))
+            story.append(Spacer(1, 12))
+
+        # 3. Ingredients
         story.append(Paragraph("<b>Ingredients</b>", styles['Heading2']))
 
         for ingredient in ingredients_list:
@@ -64,8 +82,8 @@ def create_pdf(title, ingredients_list, instructions_text):
 
         story.append(Spacer(1, 12))
 
-        # 3. Instructions
-        story.append(Paragraph("<b>Instructions</b>", styles['Heading2']))
+        # 4. Instructions
+        story.append(Paragraph("<b>Instructions</b>", styles['Heading3']))
         if instructions_text:
             for line in instructions_text.split('\n'):
                 if line.strip():

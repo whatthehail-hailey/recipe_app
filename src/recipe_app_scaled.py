@@ -8,6 +8,7 @@ Student:  Hailey Hamrick
 
 import tkinter as tk
 from tkinter import ttk
+import tkinter.messagebox
 import re
 from fractions import Fraction
 
@@ -93,6 +94,7 @@ class RecipeAppScaled(RecipeAppWithPDF):
                 f = Fraction(new_qty).limit_denominator(16)
                 if f.denominator == 1:
                     return str(f.numerator)
+                    return str(f.numerator)
                 else:
                     whole = f.numerator // f.denominator
                     remainder = f.numerator % f.denominator
@@ -170,11 +172,12 @@ class RecipeAppScaled(RecipeAppWithPDF):
     def display_recipe(self, event=None):
         """
         Fully overrides parent display to show scaled data.
-        NOTE: Uses self.recipe_text which is defined in the parent RecipeApp class.
         """
         if not self.scraper: 
             return
 
+        # 1. Get scale factor and ingredients
+        scale = self.get_scale_factor()
         scaled_data = self.get_scaled_ingredients()
         
         # Access the text widget inherited from parent
@@ -185,11 +188,12 @@ class RecipeAppScaled(RecipeAppWithPDF):
             # Inserts Title (using parent's "h1" styling tag)
             self.recipe_text.insert("end", self.scraper.title() + "\n", "h1")
             
-            # Inserts Yields (Standard parent behavior)
+            # Inserts Yields (SCALED via helper)
             try:
-                yields = self.scraper.yields()
-                if yields:
-                    self.recipe_text.insert("end", f"\nYield: {yields}\n")
+                raw_yield = self.scraper.yields()
+                if raw_yield:
+                    scaled_yield = self.parse_and_scale(raw_yield, scale)
+                    self.recipe_text.insert("end", f"\nYield: {scaled_yield}\n")
             except Exception: 
                 pass
 
@@ -209,20 +213,31 @@ class RecipeAppScaled(RecipeAppWithPDF):
 
     def save_to_pdf(self):
         """
-        Overrides PDF save to pass scaled data.
+        Overrides PDF save to pass scaled data and scaled yield as a separate argument.
+        NOTE: This requires updating create_pdf in recipe_app_pdf.py to accept 4 arguments.
         """
         if not self.scraper:
             return
 
         scaled_ingredients = self.get_scaled_ingredients()
-
-        # The create_pdf function handles the success message itself.
+        
+        # Calculate scaled yield
+        scale = self.get_scale_factor()
+        raw_yield = self.scraper.yields()
+        scaled_yield = self.parse_and_scale(raw_yield, scale) if raw_yield else ""
+        
         try:
-            # Calls the imported standalone function with the SCALED ingredients
+            # Call create_pdf with the new 4th argument (scaled_yield)
             create_pdf(
                 self.scraper.title(), 
                 scaled_ingredients, 
-                self.scraper.instructions()
+                self.scraper.instructions(),
+                scaled_yield # <--- This is the new, separate argument
+            )
+        except TypeError as e:
+            tk.messagebox.showerror("Error", 
+                f"Could not save PDF: {e}. You must update the signature of 'create_pdf' "
+                "in recipe_app_pdf.py to accept four arguments: (title, ingredients, instructions, yield_text)."
             )
         except Exception as e:
             tk.messagebox.showerror("Error", f"Could not save PDF: {e}")
